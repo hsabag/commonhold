@@ -1,0 +1,156 @@
+import { Route, Routes, Link, Navigate } from 'react-router-dom';
+import { AuthProvider, useAuth } from './hooks/useAuth';
+import { ProtectedRoute } from './components/ProtectedRoute';
+import { LoginPage } from './features/auth/LoginPage';
+import { RegisterPage } from './features/auth/RegisterPage';
+import { GroupManagement } from './features/broker/GroupManagement';
+import { BrokerGroupManagement } from './features/broker/BrokerGroupManagement';
+import { BrokerLandingPage } from './features/broker/BrokerLandingPage';
+import { BrokerProjectList } from './features/broker/BrokerProjectList';
+import { BrokerProjectDetail } from './features/broker/BrokerProjectDetail';
+import { BrokerPurchaseGroupList } from './features/broker/BrokerPurchaseGroupList';
+import { BrokerPurchaseGroupDetail } from './features/broker/BrokerPurchaseGroupDetail';
+import { CreatePurchaseGroupForm } from './features/broker/CreatePurchaseGroupForm';
+import { NewProjectForm } from './features/broker/NewProjectForm';
+import { ActiveProjects } from './features/buyer/ActiveProjects';
+import { ProjectDetail } from './features/buyer/ProjectDetail';
+import { JoinGroupForm } from './features/buyer/JoinGroupForm';
+import { JoinPurchaseGroup } from './features/buyer/JoinPurchaseGroup';
+import { NewProjectSubmission } from './features/developer/NewProjectSubmission';
+import { ProjectStatusUpdate } from './features/developer/ProjectStatusUpdate';
+
+function AppHeader() {
+  const { user, logout } = useAuth();
+
+  return (
+    <header className="bg-[var(--background-color)]/80 backdrop-blur-sm sticky top-0 z-10">
+      <div className="flex items-center p-4 pb-2 justify-between">
+        <Link to="/" className="text-white text-xl font-bold leading-tight tracking-[-0.015em]">
+          Commonhold Platform
+        </Link>
+        {user ? (
+          <div className="flex items-center space-x-4">
+            <span className="text-gray-400">Welcome, {user.name}</span>
+            <span className="text-xs bg-[var(--primary-color)] text-[var(--text-dark-color)] px-2 py-1 rounded">
+              {user.role.charAt(0).toUpperCase() + user.role.slice(1)}
+            </span>
+            <button
+              onClick={logout}
+              className="text-[var(--placeholder-color)] hover:text-white transition-colors"
+            >
+              Logout
+            </button>
+          </div>
+        ) : (
+          <div className="flex items-center space-x-4">
+            <Link to="/login" className="text-[var(--placeholder-color)] hover:text-white transition-colors">
+              Login
+            </Link>
+            <Link to="/register" className="bg-[var(--primary-color)] text-[var(--text-dark-color)] px-4 py-2 rounded-lg hover:opacity-90">
+              Sign Up
+            </Link>
+          </div>
+        )}
+      </div>
+    </header>
+  );
+}
+
+function AppRoutes() {
+  const { user } = useAuth();
+
+  return (
+    <Routes>
+      {/* Public Routes */}
+      <Route path="/login" element={<LoginPage />} />
+      <Route path="/register" element={<RegisterPage />} />
+      
+      {/* Landing Page - redirect based on login status */}
+      <Route
+        path="/"
+        element={
+          user ? (
+            // Redirect to user's dashboard based on role
+            user.role === 'broker' ? <Navigate to="/broker" replace /> :
+            user.role === 'buyer' ? <Navigate to="/buyer/browse" replace /> :
+            user.role === 'developer' ? <Navigate to="/developer/submit" replace /> :
+            <div className="p-4 text-center">
+              <h2 className="text-2xl font-bold text-white mb-4">Welcome to Commonhold Platform</h2>
+              <p className="text-[var(--placeholder-color)]">Role not recognized. Please contact support.</p>
+            </div>
+          ) : (
+            <div className="p-4 text-center">
+              <h2 className="text-2xl font-bold text-white mb-4">
+                Welcome to Commonhold Platform
+                </h2>
+                <p className="text-[var(--placeholder-color)] mb-8">
+                  Connect developers, brokers, and buyers for property development projects.
+                </p>
+                <div className="grid md:grid-cols-3 gap-6 max-w-6xl mx-auto">
+                  <div className="bg-[var(--input-background-color)] p-6 rounded-xl">
+                    <h3 className="text-xl font-semibold text-[var(--primary-color)] mb-3">For Brokers</h3>
+                    <p className="text-[var(--placeholder-color)] mb-4">
+                      Manage projects and organize purchase groups for your clients.
+                    </p>
+                    <Link
+                      to="/broker"
+                      className="btn-primary inline-flex"
+                    >
+                      Get Started
+                    </Link>
+                  </div>
+                  <div className="bg-[var(--input-background-color)] p-6 rounded-xl">
+                    <h3 className="text-xl font-semibold text-[var(--primary-color)] mb-3">For Buyers</h3>
+                    <p className="text-[var(--placeholder-color)] mb-4">
+                      Browse projects and join purchase groups to buy properties.
+                    </p>
+                    <Link
+                      to="/buyer/browse"
+                      className="btn-primary inline-flex"
+                    >
+                      Browse Projects
+                    </Link>
+                  </div>
+                  <div className="bg-[var(--input-background-color)] p-6 rounded-xl">
+                    <h3 className="text-xl font-semibold text-[var(--primary-color)] mb-3">For Developers</h3>
+                    <p className="text-[var(--placeholder-color)] mb-4">
+                      Submit your projects and track application status.
+                    </p>
+                    <Link
+                      to="/developer/submit"
+                      className="btn-primary inline-flex"
+                    >
+                      Submit Project
+                    </Link>
+                  </div>
+                </div>
+              </div>
+            }
+          />
+          <Route path="/broker" element={<BrokerLandingPage />} />
+          <Route path="/broker/projects/list" element={<BrokerProjectList />} />
+          <Route path="/broker/projects/new" element={<NewProjectForm />} />
+          <Route path="/broker/projects/:id" element={<BrokerProjectDetail />} />
+          <Route path="/broker/purchase-groups/list" element={<BrokerPurchaseGroupList />} />
+          <Route path="/broker/purchase-groups/new" element={<CreatePurchaseGroupForm />} />
+          <Route path="/broker/purchase-groups/:id" element={<BrokerPurchaseGroupDetail />} />
+          <Route path="/broker/groups" element={<BrokerGroupManagement />} />
+          <Route path="/broker/groups-old" element={<GroupManagement groups={[]} />} />
+          <Route path="/buyer/browse" element={<ActiveProjects projects={[]} />} />
+          <Route path="/buyer/project/:id" element={<ProjectDetail />} />
+          <Route path="/buyer/join-group/:projectId" element={<JoinPurchaseGroup />} />
+          <Route path="/buyer/join" element={<JoinGroupForm groups={[]} />} />
+          <Route path="/developer/submit" element={<NewProjectSubmission />} />
+          <Route path="/developer/status" element={<ProjectStatusUpdate />} />
+        </Routes>
+      </main>
+
+      {/* Footer */}
+      <footer className="bg-[var(--background-color)] p-4 text-center">
+        <p className="text-[var(--placeholder-color)]">&copy; 2025 Commonhold Platform. All rights reserved.</p>
+      </footer>
+    </div>
+  );
+}
+
+export default App;

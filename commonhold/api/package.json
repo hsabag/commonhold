@@ -1,0 +1,35 @@
+{
+  "name": "commonhold-api",
+  "version": "1.0.0",
+  "description": "API service for Commonhold",
+  "main": "dist/apps/api/main.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.app.json",
+    "start": "node dist/apps/api/main.js",
+    "start:dev": "nx serve api",
+    "test": "nx test api",
+    "typeorm": "typeorm-ts-node-commonjs",
+    "migration:run": "npm run typeorm -- migration:run -d data-source.ts",
+    "migration:revert": "npm run typeorm -- migration:revert -d data-source.ts"
+  },
+  "dependencies": {
+    "@nestjs/common": "^11.0.0",
+    "@nestjs/core": "^11.0.0",
+    "@nestjs/platform-express": "^11.0.0",
+    "@nestjs/swagger": "^11.2.1",
+    "@nestjs/typeorm": "^11.0.0",
+    "google-auth-library": "^10.5.0",
+    "pg": "^8.10.0",
+    "reflect-metadata": "^0.1.13",
+    "rxjs": "^7.8.0",
+    "swagger-ui-express": "^5.0.1",
+    "typeorm": "^0.3.26"
+  },
+  "devDependencies": {
+    "@nestjs/testing": "^11.0.0",
+    "@types/node": "^20.0.0",
+    "nx": "^18.0.0",
+    "ts-node": "^10.9.1",
+    "typescript": "^5.0.0"
+  }
+}

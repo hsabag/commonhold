@@ -1,0 +1,7 @@
+{
+  "API_URL": "https://staging-api.commonhold.com/api",
+  "WS_URL": "wss://staging-api.commonhold.com/ws",
+  "ENVIRONMENT": "staging",
+  "APP_NAME": "Commonhold Platform (Staging)",
+  "VERSION": "1.0.0"
+}

@@ -1,0 +1,64 @@
+{
+  "name": "api",
+  "$schema": "../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "api/src",
+  "projectType": "application",
+  "tags": [],
+  "targets": {
+    "build": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "tsc -p tsconfig.app.json"
+      }
+    },
+    "serve": {
+      "executor": "nx:run-commands",
+      "dependsOn": ["db:start"],
+      "options": {
+        "command": "npx ts-node --project tsconfig.app.json src/main.ts",
+        "cwd": "api"
+      }
+    },
+    "docker-build": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "docker-compose build"
+      }
+    },
+    "docker-up": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "docker-compose up"
+      }
+    },
+    "db:start": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "docker-compose up postgres -d"
+      }
+    },
+    "db:stop": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "docker-compose stop postgres"
+      }
+    },
+    "db:restart": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "docker-compose restart postgres"
+      }
+    },
+    "db:logs": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "docker-compose logs -f postgres"
+      }
+    },
+    "test": {
+      "options": {
+        "passWithNoTests": true
+      }
+    }
+  }
+}

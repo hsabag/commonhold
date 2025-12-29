@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html><head>
+<meta charset="utf-8"/>
+<link crossorigin="" href="https://fonts.gstatic.com/" rel="preconnect"/>
+<link as="style" href="https://fonts.googleapis.com/css2?display=swap&amp;family=Noto+Sans%3Awght%40400%3B500%3B700%3B900&amp;family=Spline+Sans%3Awght%40400%3B500%3B700" onload="this.rel='stylesheet'" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<title>Stitch Design</title>
+<link href="data:image/x-icon;base64," rel="icon" type="image/x-icon"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<style type="text/tailwindcss">
+    :root {
+      --primary-color: #3b82f6;--background-color: #111827;--input-background-color: #1f2937;--placeholder-color: #9ca3af;--text-color: #ffffff;
+      --text-dark-color: #ffffff;
+    }
+    .form-input {
+      @apply w-full bg-[var(--input-background-color)] text-[var(--text-color)] placeholder:text-[var(--placeholder-color)] rounded-xl border-0 focus:ring-2 focus:ring-inset focus:ring-[var(--primary-color)] p-4 text-base;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-[var(--background-color)]" style='font-family: "Spline Sans", "Noto Sans", sans-serif;'>
+<div class="relative flex size-full min-h-screen flex-col dark justify-between group/design-root overflow-x-hidden">
+<div class="sticky top-0 z-10 bg-[var(--background-color)]">
+<header class="flex items-center p-4 pb-2 justify-between">
+<button class="text-white">
+<span class="material-symbols-outlined">close</span>
+</button>
+<h1 class="text-white text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center pr-8">New Project</h1>
+</header>
+</div>
+<main class="flex-grow p-4 space-y-4">
+<div class="space-y-2">
+<label class="text-sm font-medium text-[var(--placeholder-color)]" for="project-name">Project Name</label>
+<input class="form-input h-14" id="project-name" placeholder="e.g. The Grand Heights" type="text"/>
+</div>
+<div class="space-y-2">
+<label class="text-sm font-medium text-[var(--placeholder-color)]" for="project-address">Project Address</label>
+<input class="form-input h-14" id="project-address" placeholder="e.g. 123 Main St, Anytown" type="text"/>
+</div>
+<div class="space-y-2">
+<label class="text-sm font-medium text-[var(--placeholder-color)]" for="project-description">Project Description</label>
+<textarea class="form-input min-h-36 resize-none" id="project-description" placeholder="Describe the project..."></textarea>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="space-y-2">
+<label class="text-sm font-medium text-[var(--placeholder-color)]" for="project-type">Project Type</label>
+<select class="form-input h-14 appearance-none bg-[url('data:image/svg+xml;charset=UTF-8,&lt;svg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%2224%22%20height=%2224%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22%239ca3af%22%20stroke-width=%222%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22&gt;&lt;path%20d=%22m6%209%206%206%206-6%22/&gt;&lt;/svg&gt;')] bg-no-repeat bg-right bg-[position:right_1rem_center]" id="project-type">
+<option>Residential</option>
+<option>Commercial</option>
+<option>Mixed-use</option>
+</select>
+</div>
+<div class="space-y-2">
+<label class="text-sm font-medium text-[var(--placeholder-color)]" for="project-status">Status</label>
+<select class="form-input h-14 appearance-none bg-[url('data:image/svg+xml;charset=UTF-8,&lt;svg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%2224%22%20height=%2224%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22%239ca3af%22%20stroke-width=%222%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22&gt;&lt;path%20d=%22m6%209%206%206%206-6%22/&gt;&lt;/svg&gt;')] bg-no-repeat bg-right bg-[position:right_1rem_center]" id="project-status">
+<option>Draft</option>
+<option>Published</option>
+</select>
+</div>
+</div>
+<div class="space-y-2">
+<span class="text-sm font-medium text-[var(--placeholder-color)]">Media</span>
+<div class="flex items-center justify-center w-full">
+<label class="flex flex-col items-center justify-center w-full h-32 border-2 border-dashed rounded-xl cursor-pointer bg-[var(--input-background-color)] border-[var(--placeholder-color)] hover:bg-gray-700" for="dropzone-file">
+<div class="flex flex-col items-center justify-center pt-5 pb-6">
+<span class="material-symbols-outlined text-[var(--placeholder-color)] mb-2">cloud_upload</span>
+<p class="mb-2 text-sm text-[var(--placeholder-color)]"><span class="font-semibold">Click to upload</span> or drag and drop</p>
+<p class="text-xs text-[var(--placeholder-color)]/70">SVG, PNG, JPG or GIF (MAX. 800x400px)</p>
+</div>
+<input class="hidden" id="dropzone-file" type="file"/>
+</label>
+</div>
+</div>
+</main>
+<footer class="sticky bottom-0 bg-[var(--background-color)] p-4">
+<div class="flex flex-col sm:flex-row gap-3">
+<button class="flex-1 flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-full h-12 px-4 bg-[var(--input-background-color)] text-white text-base font-bold leading-normal tracking-[0.015em]">
+<span>Save as Draft</span>
+</button>
+<button class="flex-1 flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-full h-12 px-4 bg-[var(--primary-color)] text-[var(--text-dark-color)] text-base font-bold leading-normal tracking-[0.015em]">
+<span>Publish Project</span>
+</button>
+</div>
+</footer>
+</div>
+
+</body></html>

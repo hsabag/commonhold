@@ -1,0 +1,8 @@
+{
+  "API_URL": "http://localhost:3333/api",
+  "WS_URL": "ws://localhost:3333",
+  "ENVIRONMENT": "development",
+  "APP_NAME": "Commonhold Platform",
+  "VERSION": "1.0.0",
+  "GOOGLE_CLIENT_ID": "877878803276-2eqqc8c4cu617pnlelfsobblls2apvhm.apps.googleusercontent.com"
+}

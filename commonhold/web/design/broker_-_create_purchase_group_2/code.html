@@ -1,0 +1,66 @@
+<html><head>
+<meta charset="utf-8"/>
+<link crossorigin="" href="https://fonts.gstatic.com/" rel="preconnect"/>
+<link as="style" href="https://fonts.googleapis.com/css2?display=swap&amp;family=Noto+Sans%3Awght%40400%3B500%3B700%3B900&amp;family=Spline+Sans%3Awght%40400%3B500%3B700" onload="this.rel='stylesheet'" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<title>Stitch Design</title>
+<link href="data:image/x-icon;base64," rel="icon" type="image/x-icon"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-[#122118]">
+<div class="relative flex size-full min-h-screen flex-col dark justify-between group/design-root overflow-x-hidden" style='font-family: "Spline Sans", "Noto Sans", sans-serif;'>
+<div class="flex flex-col gap-6 p-4">
+<header class="flex items-center justify-between">
+<button class="text-white">
+<span class="material-symbols-outlined text-3xl"> close </span>
+</button>
+<h1 class="text-white text-lg font-bold">New Purchase Group</h1>
+<div class="w-8"></div>
+</header>
+<div class="space-y-4">
+<h2 class="text-white text-lg font-bold">Select Project</h2>
+<button class="flex w-full items-center gap-4 rounded-xl bg-[#1B3124] p-3 text-left">
+<div class="h-16 w-16 shrink-0 rounded-lg bg-cover bg-center bg-no-repeat" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDlYViuxlL476dZW-o3lNk-9PNvzh6KXsLpuA6YI3QzHv4Jsjy182d1pynmyFIocSekaE8zen0reeYK_fFR20TPD8otYhAuSZj7GQdKF0SihlK0zmlZt3svq_VtGkiUo3QQUxIcD5haYUqbmugbYg52P3fZHJPU4NHczKYFlmaYStY6qwCu0FLJexie6DrQNcoTjno3dvX5GVWwunko9uZpjsYC2OSlmt4JOIfS5FEC-TzAcDzZi1EqbKMgb43VUGi8Ta-uP5ZTrbLK");'></div>
+<div class="flex flex-col justify-center">
+<p class="text-white text-base font-medium">The Grand Residences</p>
+<p class="text-[#96c5a9] text-sm">123 Main St, Anytown</p>
+</div>
+<span class="material-symbols-outlined ml-auto text-white"> chevron_right </span>
+</button>
+</div>
+<div class="space-y-4">
+<h2 class="text-white text-lg font-bold">Group Conditions</h2>
+<div class="space-y-4">
+<label class="flex flex-col gap-2">
+<span class="text-white text-base font-medium">Minimum Participants</span>
+<input class="form-input w-full rounded-xl border border-[#366348] bg-[#1b3124] p-4 text-base text-white placeholder:text-[#96c5a9] focus:border-[#38e07b] focus:ring-0" placeholder="e.g., 5" type="number"/>
+</label>
+<label class="flex flex-col gap-2">
+<span class="text-white text-base font-medium">Terms</span>
+<textarea class="form-textarea w-full resize-none rounded-xl border border-[#366348] bg-[#1b3124] p-4 text-base text-white placeholder:text-[#96c5a9] focus:border-[#38e07b] focus:ring-0" placeholder="e.g., 10% deposit, subject to financing..." rows="3"></textarea>
+</label>
+<label class="flex flex-col gap-2">
+<span class="text-white text-base font-medium">Deadline</span>
+<div class="relative">
+<input class="form-input w-full rounded-xl border border-[#366348] bg-[#1b3124] p-4 text-base text-white placeholder:text-[#96c5a9] focus:border-[#38e07b] focus:ring-0" placeholder="Select Date" type="date"/>
+<span class="material-symbols-outlined pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-[#96c5a9]">
+                  calendar_today
+                </span>
+</div>
+</label>
+</div>
+</div>
+</div>
+<footer class="sticky bottom-0 bg-[#122118] p-4 pt-2">
+<button class="flex h-12 w-full items-center justify-center rounded-full bg-[#38e07b] px-5 text-base font-bold text-[#122118] transition-colors hover:bg-green-400">
+<span class="truncate">Create Group</span>
+</button>
+</footer>
+</div>
+
+</body></html>
